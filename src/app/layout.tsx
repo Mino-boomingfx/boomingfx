@@ -10,6 +10,21 @@ const lato = Lato({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://boomingfx.org"),
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "https://boomingfx.org",
+    siteName: "BoomingFX",
+    title: "Boomingfx - Market Trading Analytics",
+    description: "BoomingFX is Edmonton's trading education community. Learn forex, commodities and crypto with live mentorship.",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "BoomingFX Edmonton" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Boomingfx - Market Trading Analytics",
+    images: ["/og-image.jpg"],
+  },
   title: "Boomingfx - Market Trading Analytics",
   description: "BoomingFx brings 7+ years of trading industry expertise to the table, providing you with proven strategies and insights to accelerate your success and minimize losses.",
   icons: {
@@ -36,6 +51,24 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=5" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5" />
         <link rel="shortcut icon" href="/favicon.ico?v=5" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                { "@type": "WebSite", name: "BoomingFX", url: "https://boomingfx.org" },
+                {
+                  "@type": "Organization",
+                  name: "BoomingFX",
+                  url: "https://boomingfx.org",
+                  logo: "https://boomingfx.org/boomingfx_logo.png",
+                  image: "https://boomingfx.org/edmonton-building.jpg",
+                },
+              ],
+            }),
+          }}
+        />
       </head>
       <body className={`${lato.className} bg-gray-50 text-black antialiased`}>
         <ContentProvider>
