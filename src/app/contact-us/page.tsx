@@ -36,20 +36,46 @@ export default function ContactUs() {
     setErrorMessage('');
 
     try {
-      // Direct Server Dispatch via Hostinger SMTP (Ultra-luxury HTML with zero ads)
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-      });
+      // Try the site mailer first, then fall back to direct delivery to support@boomingfx.org
+      let delivered = false;
+      let serverError = '';
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData)
+        });
+        const data = await res.json().catch(() => null);
+        delivered = !!(res.ok && data?.success);
+        serverError = data?.error || '';
+      } catch {
+        delivered = false;
+      }
 
-      const data = await res.json().catch(() => null);
+      if (!delivered) {
+        const fullName = `${formData.firstName} ${formData.lastName}`.trim();
+        const relayRes = await fetch('https://formsubmit.co/ajax/support@boomingfx.org', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            name: fullName,
+            email: formData.email,
+            message: formData.message,
+            _subject: `New Inquiry from ${fullName} - BoomingFX`,
+            _replyto: formData.email,
+            _template: 'table',
+            _captcha: 'false'
+          })
+        });
+        const relayData = await relayRes.json().catch(() => null);
+        delivered = !!(relayRes.ok && String(relayData?.success) === 'true');
+      }
 
-      if (res.ok && data?.success) {
+      if (delivered) {
         setIsSubmitted(true);
         setFormData({ firstName: '', lastName: '', email: '', message: '' });
       } else {
-        setErrorMessage(data?.error || 'Failed to send message. Please try again.');
+        setErrorMessage(serverError || 'Failed to send message. Please try again.');
       }
     } catch (err: any) {
       console.error('Submission error:', err);
