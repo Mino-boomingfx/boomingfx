@@ -139,82 +139,71 @@ export async function POST(req: Request) {
 
     const emailHtml = generateEmailTemplate(fullName, email, message, dateStr);
 
-    let dispatched = false;
 
     // 1. Direct Official SMTP via Nodemailer (Dynamic from Admin Panel or Env)
     const savedSmtp = getSmtpConfig();
-    const smtpHost = savedSmtp?.host || process.env.SMTP_HOST || 'smtp.hostinger.com';
-    const smtpPort = Number(savedSmtp?.port || process.env.SMTP_PORT || 465);
-    const smtpUser = savedSmtp?.user || process.env.SMTP_USER || primaryEmail;
-    const smtpPassword = savedSmtp?.pass || '@Boomingfx55';
-    const smtpSecure = savedSmtp?.secure !== undefined ? savedSmtp.secure : smtpPort === 465;
+    const smtpHost = process.env.SMTP_HOST || savedSmtp?.host || 'smtp.hostinger.com';
+    const smtpPort = Number(process.env.SMTP_PORT || savedSmtp?.port || 465);
+    const smtpUser = process.env.SMTP_USER || savedSmtp?.user || primaryEmail;
+    const smtpPassword = process.env.SMTP_PASSWORD || '';
+    const smtpSecure = smtpPort === 465;
 
-    try {
-      const transporter = nodemailer.createTransport({
-        host: smtpHost,
-        port: smtpPort,
-        secure: smtpSecure,
-        auth: {
-          user: smtpUser,
-          pass: smtpPassword,
-        },
-        tls: {
-          rejectUnauthorized: false,
-        },
-      });
-
-      const info = await transporter.sendMail({
-        from: `"BoomingFX Portal" <${smtpUser}>`,
-        to: targetRecipients.join(', '),
-        replyTo: `"${fullName}" <${email}>`,
-        subject: `⚡ New Inquiry from ${fullName} - BoomingFX`,
-        text: `⚡ NEW INBOUND LEAD - BOOMINGFX\n\nFull Name: ${fullName}\nEmail: ${email}\nDate: ${dateStr}\n\nInquiry Message:\n${message}\n\n---\nBoomingFX Website Portal (10665 Jasper Ave, Edmonton)`,
-        html: emailHtml,
-        headers: {
-          'X-Priority': '1',
-          'X-MSMail-Priority': 'High',
-          'Importance': 'high',
-        },
-      });
-
-      dispatched = true;
-      return NextResponse.json({ success: true, method: 'smtp', messageId: info.messageId });
-    } catch (smtpErr: any) {
-      console.error('SMTP delivery error:', smtpErr);
-      return NextResponse.json(
-        { success: false, error: smtpErr?.message || 'Failed to dispatch via SMTP' },
-        { status: 500 }
-      );
-    }
-
-    // 2. Resend API Integration
-    if (process.env.RESEND_API_KEY) {
+    if (smtpPassword) {
       try {
-        const resendRes = await fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: {
-            'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            from: 'BoomingFX Website <onboarding@resend.dev>',
-            to: targetRecipients,
-            reply_to: email,
-            subject: `⚡ New Inquiry from ${fullName} - BoomingFX`,
-            html: emailHtml,
-          }),
+        const transporter = nodemailer.createTransport({
+          host: smtpHost,
+          port: smtpPort,
+          secure: smtpSecure,
+          auth: { user: smtpUser, pass: smtpPassword },
         });
 
-        if (resendRes.ok) {
-          dispatched = true;
-          return NextResponse.json({ success: true, method: 'resend' });
-        }
-      } catch (err) {
-        console.error('Resend delivery error:', err);
+        const info = await transporter.sendMail({
+          from: `"BoomingFX Portal" <${smtpUser}>`,
+          to: targetRecipients.join(', '),
+          replyTo: `"${fullName}" <${email}>`,
+          subject: `New Inquiry from ${fullName} - BoomingFX`,
+          text: `NEW INBOUND LEAD - BOOMINGFX\n\nFull Name: ${fullName}\nEmail: ${email}\nDate: ${dateStr}\n\nInquiry Message:\n${message}\n\n---\nBoomingFX Website Portal (10665 Jasper Ave, Edmonton)`,
+          html: emailHtml,
+        });
+
+        return NextResponse.json({ success: true, method: 'smtp', messageId: info.messageId });
+      } catch (smtpErr: any) {
+        console.error('SMTP delivery error, falling back to relay:', smtpErr);
       }
     }
 
-    return NextResponse.json({ success: true, method: 'smtp' });
+    // Relay fallback: delivers the inquiry to support@boomingfx.org without a mailbox password
+    try {
+      const relayRes = await fetch(`https://formsubmit.co/ajax/${primaryEmail}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+          Origin: 'https://boomingfx.org',
+          Referer: 'https://boomingfx.org/contact-us',
+        },
+        body: JSON.stringify({
+          name: fullName,
+          email,
+          message,
+          _subject: `New Inquiry from ${fullName} - BoomingFX`,
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      });
+      const relayJson: any = await relayRes.json().catch(() => ({}));
+      if (relayRes.ok && String(relayJson?.success) === 'true') {
+        return NextResponse.json({ success: true, method: 'relay' });
+      }
+      console.error('Relay delivery failed:', relayRes.status, relayJson);
+    } catch (relayErr) {
+      console.error('Relay delivery error:', relayErr);
+    }
+
+    return NextResponse.json(
+      { success: false, error: 'We could not send your message right now. Please email support@boomingfx.org directly.' },
+      { status: 500 }
+    );
   } catch (error: any) {
     console.error('Contact API Error:', error);
     return NextResponse.json(
