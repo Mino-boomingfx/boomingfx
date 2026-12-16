@@ -172,6 +172,7 @@ export async function POST(req: Request) {
       }
     }
 
+    let relayStatus = '';
     // Relay fallback: delivers the inquiry to support@boomingfx.org without a mailbox password
     try {
       const relayRes = await fetch(`https://formsubmit.co/ajax/${primaryEmail}`, {
@@ -179,6 +180,7 @@ export async function POST(req: Request) {
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',
           Origin: 'https://boomingfx.org',
           Referer: 'https://boomingfx.org/contact-us',
         },
@@ -196,12 +198,14 @@ export async function POST(req: Request) {
         return NextResponse.json({ success: true, method: 'relay' });
       }
       console.error('Relay delivery failed:', relayRes.status, relayJson);
+      relayStatus = `relay ${relayRes.status}`;
     } catch (relayErr) {
       console.error('Relay delivery error:', relayErr);
+      relayStatus = `relay error ${(relayErr as any)?.message || ''}`;
     }
 
     return NextResponse.json(
-      { success: false, error: 'We could not send your message right now. Please email support@boomingfx.org directly.' },
+      { success: false, error: 'We could not send your message right now. Please email support@boomingfx.org directly.', debug: relayStatus },
       { status: 500 }
     );
   } catch (error: any) {
