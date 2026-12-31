@@ -240,10 +240,10 @@ export default function Testimonial() {
       )}
 
       <CtaBand
-        title={tData?.cta?.title || "Ready to Write Your Own Success Story?"}
-        subtitle={tData?.cta?.subtitle}
-        buttonText={tData?.cta?.btnText || "Explore Packages"}
-        href={tData?.cta?.btnLink || "/packages"}
+        title="Ready to Join the Success Stories?"
+        subtitle="Where transparency meets expertise. Get mentorship, signals, and community support to trade with confidence."
+        buttonText="Enroll Now!"
+        href="/packages"
       />
     </div>
   );

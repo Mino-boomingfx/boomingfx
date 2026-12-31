@@ -228,10 +228,10 @@ export default function FAQ() {
       </section>
 
       <CtaBand
-        title={faqData?.cta?.title || "Ready to Start Your Trading Journey?"}
-        subtitle={faqData?.cta?.subtitle}
-        buttonText={faqData?.cta?.btnText || "Explore Packages"}
-        href={faqData?.cta?.btnLink || "/packages"}
+        title="Ready to Start Your Trading Journey?"
+        subtitle="Where transparency meets expertise. Get mentorship, signals, and community support to trade with confidence."
+        buttonText="Enroll Now!"
+        href="/packages"
       />
     </div>
   );

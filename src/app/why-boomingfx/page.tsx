@@ -46,10 +46,10 @@ export default function WhyBoomingFX() {
       </section>
 
       <CtaBand
-        title={whyBoomingFx?.cta?.title || "Experience the BoomingFX Difference"}
-        subtitle={whyBoomingFx?.cta?.subtitle}
-        buttonText={whyBoomingFx?.cta?.btnText || "Get Started Now"}
-        href={whyBoomingFx?.cta?.btnLink || "/packages"}
+        title="Trade Smarter. Grow Faster."
+        subtitle="Where transparency meets expertise. Get mentorship, signals, and community support to trade with confidence."
+        buttonText="Join the Community"
+        href="/packages"
       />
     </div>
   );
