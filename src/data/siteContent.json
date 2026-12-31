@@ -76,28 +76,28 @@
     "badge": "The Story Behind BoomingFX",
     "founderName": "Minochel Barthelemy",
     "founderRole": "Founder & Full-Time Trader",
-    "headline": "From working in a lab to building Edmonton's largest trading community.",
+    "headline": "From a laboratory career to building Edmonton's largest trading community.",
     "founderImage": "/Minochel Barthelemy.jpeg",
     "cards": [
       {
         "title": "Humble Beginnings",
-        "text": "My journey started like many others. I got my first job at 16 years old, working at Ricky's All Day Grill. It taught me the value of hard work early on, a lesson that carried me through my education at NAIT, where I completed the Chemical Technology program. By 22, I landed my first career position as a lab analyst, and by 24, I had advanced to a lab chemist role at Intertek."
+        "text": "My career began at 16 at Ricky's All Day Grill, where I learned the value of hard work early. That discipline carried me through the Chemical Technology program at NAIT. By 22, I held my first career position as a lab analyst, and by 24, I had advanced to lab chemist at Intertek."
       },
       {
         "title": "The Spark",
-        "text": "On paper, my career was progressing. But I felt a growing desire to build something of my own. While working full time, I began investing in the stock market, starting with ETFs. As I learned more, I discovered trading, and everything changed."
+        "text": "On paper, my career was progressing, yet I wanted to build something of my own. While working full time, I began investing in the stock market, starting with ETFs. The more I learned, the more I was drawn to trading, and it changed everything."
       },
       {
         "title": "The Grind (2020)",
-        "text": "I quickly realized this wasn't just a side hustle; it was one of the most challenging paths I could've taken, with an average success rate of only 5%. But I was all in. My daily routine for over two years consisted of working 8:00 AM to 4:30 PM, dinner and rest, and studying charts & markets from 7:00 PM to 1:00 AM every single night."
+        "text": "I began trading in 2020 and understood quickly that it is one of the most demanding paths I could have chosen, with an average success rate of only 5%. I committed fully. For more than two years, my routine was a full workday from 8:00 AM to 4:30 PM, dinner and rest, then studying charts and markets from 7:00 PM to 1:00 AM every night."
       },
       {
         "title": "The Breakthrough",
-        "text": "Eventually, the discipline paid off. I achieved consistency, passed prop firm challenges, and proved to myself that trading could be more than just a dream. It became a viable, thriving reality."
+        "text": "Eventually, the discipline paid off. I achieved consistency, passed prop firm challenges, and proved to myself that trading could be more than a dream. In 2023, trading became my full time profession. It became a viable, thriving reality."
       },
       {
         "title": "The Vision for BoomingFX",
-        "text": "I founded BoomingFX not to sell generic courses, but to build a real physical mentorship framework in downtown Edmonton. An actual community where traders don't trade alone, but learn institutional discipline, risk management, and capital scaling together."
+        "text": "I founded BoomingFX not to sell generic courses, but to build a real physical mentorship framework in downtown Edmonton: a community where traders do not trade alone, and where they learn institutional discipline, risk management, and capital scaling together."
       }
     ],
     "realityTitle": "The Reality",
@@ -369,7 +369,7 @@
         "id": 12,
         "image": "/gallery/media_12.jpg",
         "title": "Milestone",
-        "caption": "Our founder ranks among the Top 10 traders globally on Eightcap.",
+        "caption": "Our founder ranks among the Top 10 traders globally on Eightcap Challenges.",
         "location": "Edmonton HQ"
       },
       {
@@ -996,7 +996,7 @@
     "title": "BoomingFX: Beginner's Trading FAQ",
     "subtitle": "Welcome to BoomingFX! We understand that starting your trading journey can feel overwhelming, so we've put together answers to the most common questions beginners ask. Our goal is to empower you with the knowledge you need to trade confidently and responsibly.",
     "supportEmail": "support@boomingfx.org",
-    "altEmail": "boomingfx@gmail.com",
+    "altEmail": "support@boomingfx.org",
     "closingNote": "At BoomingFX, you're never alone. We offer mentorship, live support, and even a physical office you can visit anytime for 1-on-1 sessions. We're here to guide you in person or online, whatever works best for you. Remember, patience, discipline, and continuous learning are key to long-term success in the markets.",
     "items": [
       {
@@ -1042,7 +1042,7 @@
       {
         "id": 9,
         "question": "How important is risk management?",
-        "answer": "Risk management is the single most critical skill you will learn as a trader. It's not just about making money. It's about protecting your existing capital so you can stay in the game and compound over time.\n\nEven the best traders don't win every trade, which is why managing losses is just as important as capturing profits. At BoomingFX, we emphasize risk management from day one using:\n• Stop-loss orders: Automatically close your trade if the market moves against you to prevent catastrophic drawdowns.\n• Take-profit orders: Lock in target profits when the price reaches your predetermined goal.\n• Position sizing: Risking only 1 to 2% of your account per trade so no single loss damages your account.\n• Diversification: Spreading risk across uncorrelated market instruments.\n• Emotional discipline: Sticking strictly to your trade plan without letting fear or greed dictate execution."
+        "answer": "Risk management is the single most critical skill you will learn as a trader. It's not just about making money. It's about protecting your existing capital so you can stay in the game and compound over time.\n\nEven the best traders don't win every trade, which is why managing losses is just as important as capturing profits. At BoomingFX, we emphasize risk management from day one using:\n• Stop-loss orders: Automatically close your trade if the market moves against you to prevent catastrophic drawdowns.\n• Take-profit orders: Lock in target profits when the price reaches your predetermined goal.\n• Position sizing: Risking only 1 to 5% of your account per trade so no single loss damages your account.\n• Diversification: Spreading risk across uncorrelated market instruments.\n• Emotional discipline: Sticking strictly to your trade plan without letting fear or greed dictate execution."
       },
       {
         "id": 10,

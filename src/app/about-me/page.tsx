@@ -78,7 +78,7 @@ export default function AboutMe() {
               </div>
               <div>
                 <p className="font-bold leading-tight text-slate-900">Full-Time Mentorship</p>
-                <p className="mt-0.5 text-sm text-slate-500">Professional Trader since 2023</p>
+                <p className="mt-0.5 text-sm text-slate-500">Trading since 2020. Full time since 2023.</p>
               </div>
             </div>
           </aside>

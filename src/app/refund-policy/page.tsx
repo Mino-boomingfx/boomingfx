@@ -9,7 +9,7 @@ const highlights = [
   { icon: XCircle, title: 'Non-Refundable', text: 'Instant delivery of proprietary digital tools and signals makes all payments final.' },
   { icon: RefreshCw, title: 'Cancel Anytime', text: 'Retain full control over billing. Cancel anytime before your next cycle renewal.' },
   { icon: ShieldCheck, title: 'Grandfathered Rates', text: 'Active subscribers keep their original rate locked in, regardless of future price hikes.' },
-  { icon: Headphones, title: 'Dedicated Support', text: 'Questions or billing assistance? Our support desk is ready to help at boomingfx@gmail.com.' },
+  { icon: Headphones, title: 'Dedicated Support', text: 'Questions or billing assistance? Our support desk is ready to help at support@boomingfx.org.' },
 ];
 
 export default function RefundPolicy() {
