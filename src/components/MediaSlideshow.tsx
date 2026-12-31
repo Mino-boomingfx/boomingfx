@@ -85,113 +85,95 @@ export default function MediaSlideshow({
 
   return (
     <div className="relative w-full">
-      {/* 
-        ========================================================================
-        MAIN CINEMATIC SLIDESHOW SHOWCASE
-        ========================================================================
-      */}
-      <div 
-        className="group relative w-full h-[450px] sm:h-[550px] md:h-[650px] lg:h-[700px] rounded-[2.5rem] overflow-hidden bg-black border border-white/15 shadow-[0_20px_70px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+      {/* Main slideshow */}
+      <div
+        className="group relative h-[380px] w-full overflow-hidden rounded-3xl border border-brand-line bg-brand-ink shadow-[0_24px_60px_-28px_rgba(0,42,92,0.5)] sm:h-[480px] md:h-[580px] lg:h-[640px]"
         onMouseEnter={() => setIsPlaying(false)}
         onMouseLeave={() => setIsPlaying(true)}
       >
-        {/* Background Image with Cinematic Pan & Zoom */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img 
+        <img
           key={currentPhoto?.image}
-          src={currentPhoto?.image} 
-          alt={currentPhoto?.title || 'BoomingFX Media'} 
-          className="w-full h-full object-cover object-center animate-fade-in transition-all duration-700 filter brightness-95 group-hover:scale-105"
+          src={currentPhoto?.image}
+          alt={currentPhoto?.title || 'BoomingFX media'}
+          className="slide-fade h-full w-full object-cover object-center"
         />
 
-        {/* Ambient Gradient Overlays */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/20 pointer-events-none"></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-black/60 pointer-events-none"></div>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-ink/95 via-brand-ink/25 to-transparent" />
 
-        {/* TOP CONTROLS BAR */}
-        <div className="absolute top-6 left-6 right-6 flex items-center justify-between z-20">
+        {/* Top controls */}
+        <div className="absolute left-4 right-4 top-4 z-20 flex items-center justify-between sm:left-6 sm:right-6 sm:top-6">
           <div className="flex items-center gap-3">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-xs font-bold uppercase tracking-wider text-cyan-300">
-              <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-brand-ink/70 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Live In-Office Media</span>
             </div>
             {currentPhoto?.location && (
-              <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/10 text-xs text-white/90">
-                <MapPin className="w-3 h-3 text-red-400" />
+              <div className="hidden items-center gap-1.5 rounded-full border border-white/20 bg-brand-ink/70 px-3 py-1.5 text-xs text-white backdrop-blur-md sm:inline-flex">
+                <MapPin className="h-3 w-3" aria-hidden="true" />
                 <span>{currentPhoto.location}</span>
               </div>
             )}
           </div>
 
           <div className="flex items-center gap-2">
-            {/* Play / Pause Toggle */}
-            <button 
+            <button
               onClick={() => setIsPlaying(!isPlaying)}
-              className="w-10 h-10 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:border-cyan-400 transition-all"
-              title={isPlaying ? "Pause Slideshow" : "Auto-Play Slideshow"}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-brand-ink/70 text-white backdrop-blur-md transition-colors hover:bg-brand"
+              aria-label={isPlaying ? "Pause slideshow" : "Play slideshow"}
             >
-              {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 translate-x-0.5" />}
+              {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 translate-x-0.5" />}
             </button>
-
-            {/* Expand / Lightbox View */}
-            <button 
+            <button
               onClick={() => setLightboxOpen(true)}
-              className="w-10 h-10 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:border-cyan-400 transition-all"
-              title="Fullscreen Zoom"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-brand-ink/70 text-white backdrop-blur-md transition-colors hover:bg-brand"
+              aria-label="View full screen"
             >
-              <Maximize2 className="w-4 h-4" />
+              <Maximize2 className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        {/* PREVIOUS & NEXT NAVIGATION BUTTONS */}
-        <button 
+        {/* Previous and next */}
+        <button
           onClick={handlePrev}
-          className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-black/50 hover:bg-[#004185] backdrop-blur-lg border border-white/20 text-white flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-xl opacity-90 group-hover:opacity-100"
-          aria-label="Previous Slide"
+          className="absolute left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-brand-ink/60 text-white backdrop-blur-md transition-colors hover:bg-brand sm:left-5 sm:h-12 sm:w-12"
+          aria-label="Previous slide"
         >
-          <ChevronLeft className="w-6 h-6 sm:w-7 sm:h-7" />
+          <ChevronLeft className="h-6 w-6" />
         </button>
-
-        <button 
+        <button
           onClick={handleNext}
-          className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-black/50 hover:bg-[#004185] backdrop-blur-lg border border-white/20 text-white flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-xl opacity-90 group-hover:opacity-100"
-          aria-label="Next Slide"
+          className="absolute right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-brand-ink/60 text-white backdrop-blur-md transition-colors hover:bg-brand sm:right-5 sm:h-12 sm:w-12"
+          aria-label="Next slide"
         >
-          <ChevronRight className="w-6 h-6 sm:w-7 sm:h-7" />
+          <ChevronRight className="h-6 w-6" />
         </button>
 
-        {/* BOTTOM CAPTION & PROGRESS BAR */}
-        <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-10 z-20 flex flex-col justify-end bg-gradient-to-t from-black via-black/80 to-transparent">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        {/* Caption and progress */}
+        <div className="absolute inset-x-0 bottom-0 z-20 p-5 sm:p-8">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <div className="flex items-center gap-2 mb-2">
-                <span className="text-cyan-400 text-xs font-black tracking-widest uppercase">
-                  Photo {String(currentIndex + 1).padStart(2, '0')} of {String(total).padStart(2, '0')}
-                </span>
-                <span className="text-white/40">•</span>
-                <span className="text-white/70 text-xs font-medium">Downtown Edmonton Headquarters</span>
-              </div>
-              <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight leading-tight mb-2">
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-blue-200">
+                Photo {String(currentIndex + 1).padStart(2, '0')} of {String(total).padStart(2, '0')}
+              </p>
+              <h3 className="font-serif text-2xl font-bold leading-tight text-white sm:text-3xl">
                 {currentPhoto?.title}
               </h3>
               {currentPhoto?.caption && (
-                <p className="text-white/80 text-sm sm:text-base font-light max-w-xl leading-relaxed">
+                <p className="mt-2 max-w-xl text-sm leading-relaxed text-blue-50/90 sm:text-base">
                   {currentPhoto.caption}
                 </p>
               )}
             </div>
 
-            {/* Slide Indicators / Quick Dots */}
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="hidden shrink-0 items-center gap-1.5 md:flex">
               {Array.from({ length: Math.min(total, 15) }).map((_, idx) => (
                 <button
                   key={idx}
                   onClick={() => setCurrentIndex(idx)}
                   className={`h-2 rounded-full transition-all duration-300 ${
-                    idx === currentIndex 
-                      ? 'w-8 bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.8)]' 
-                      : 'w-2 bg-white/30 hover:bg-white/60'
+                    idx === currentIndex ? 'w-7 bg-white' : 'w-2 bg-white/40 hover:bg-white/70'
                   }`}
                   aria-label={`Go to slide ${idx + 1}`}
                 />
@@ -199,12 +181,11 @@ export default function MediaSlideshow({
             </div>
           </div>
 
-          {/* Autoplay Progress Bar */}
           {isPlaying && (
-            <div className="w-full h-1 bg-white/10 rounded-full mt-6 overflow-hidden">
-              <div 
+            <div className="mt-5 h-1 w-full overflow-hidden rounded-full bg-white/20">
+              <div
                 key={currentIndex}
-                className="h-full bg-gradient-to-r from-cyan-400 to-[#004185] animate-progress"
+                className="slide-progress h-full bg-white"
                 style={{ animationDuration: `${autoPlayInterval}ms` }}
               />
             </div>
@@ -212,85 +193,71 @@ export default function MediaSlideshow({
         </div>
       </div>
 
-      {/* 
-        ========================================================================
-        THUMBNAIL STRIP SLIDER
-        ========================================================================
-      */}
+      {/* Thumbnails */}
       {showThumbnails && (
-        <div className="mt-6 flex items-center gap-3 overflow-x-auto pb-4 pt-1 px-1 custom-scrollbar">
+        <div className="hide-scrollbar mt-5 flex items-center gap-3 overflow-x-auto px-1 pb-3 pt-1">
           {photos.map((photo, idx) => {
             const isSelected = idx === currentIndex;
             return (
               <button
                 key={idx}
                 onClick={() => setCurrentIndex(idx)}
-                className={`relative shrink-0 w-24 sm:w-32 h-16 sm:h-20 rounded-2xl overflow-hidden border-2 transition-all duration-300 transform hover:scale-105 ${
-                  isSelected 
-                    ? 'border-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.5)] scale-105 opacity-100 ring-2 ring-cyan-400/50' 
-                    : 'border-white/10 opacity-50 hover:opacity-90 hover:border-white/30'
+                aria-label={`Show photo ${idx + 1}: ${photo.title}`}
+                aria-current={isSelected}
+                className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border-2 transition-all duration-300 sm:h-[72px] sm:w-28 ${
+                  isSelected
+                    ? 'border-brand opacity-100 ring-2 ring-brand/30'
+                    : 'border-transparent opacity-60 hover:opacity-100'
                 }`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img 
-                  src={photo.image} 
-                  alt={photo.title}
-                  className="w-full h-full object-cover"
-                />
-                {isSelected && (
-                  <div className="absolute inset-0 bg-cyan-400/10 backdrop-blur-[1px] flex items-center justify-center">
-                    <span className="text-[10px] font-black text-white bg-black/70 px-2 py-0.5 rounded-full border border-cyan-400/50">
-                      {idx + 1}
-                    </span>
-                  </div>
-                )}
+                <img src={photo.image} alt="" loading="lazy" className="h-full w-full object-cover" />
               </button>
             );
           })}
         </div>
       )}
 
-      {/* 
-        ========================================================================
-        FULLSCREEN LIGHTBOX MODAL
-        ========================================================================
-      */}
+      {/* Full screen viewer */}
       {lightboxOpen && (
-        <div className="fixed inset-0 z-50 bg-black/95 backdrop-blur-2xl flex items-center justify-center p-4 sm:p-8 animate-fade-in">
-          {/* Close button */}
-          <button 
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-brand-ink/95 p-4 backdrop-blur-sm sm:p-8"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Photo viewer"
+        >
+          <button
             onClick={() => setLightboxOpen(false)}
-            className="absolute top-6 right-6 z-50 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition-all hover:scale-110"
-            aria-label="Close Lightbox"
+            className="absolute right-4 top-4 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20 sm:right-6 sm:top-6"
+            aria-label="Close viewer"
           >
-            <X className="w-6 h-6" />
+            <X className="h-6 w-6" />
           </button>
-
-          {/* Lightbox Nav */}
-          <button 
+          <button
             onClick={handlePrev}
-            className="absolute left-6 top-1/2 -translate-y-1/2 z-50 w-14 h-14 rounded-full bg-black/60 hover:bg-[#004185] border border-white/20 text-white flex items-center justify-center transition-all"
+            className="absolute left-3 top-1/2 z-50 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-brand sm:left-6"
+            aria-label="Previous photo"
           >
-            <ChevronLeft className="w-8 h-8" />
+            <ChevronLeft className="h-7 w-7" />
           </button>
-
-          <button 
+          <button
             onClick={handleNext}
-            className="absolute right-6 top-1/2 -translate-y-1/2 z-50 w-14 h-14 rounded-full bg-black/60 hover:bg-[#004185] border border-white/20 text-white flex items-center justify-center transition-all"
+            className="absolute right-3 top-1/2 z-50 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-brand sm:right-6"
+            aria-label="Next photo"
           >
-            <ChevronRight className="w-8 h-8" />
+            <ChevronRight className="h-7 w-7" />
           </button>
 
-          <div className="max-w-6xl max-h-[85vh] flex flex-col items-center justify-center">
+          <div className="flex max-h-[88vh] max-w-6xl flex-col items-center justify-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img 
-              src={currentPhoto?.image} 
-              alt={currentPhoto?.title} 
-              className="max-w-full max-h-[75vh] object-contain rounded-2xl shadow-2xl border border-white/20"
+            <img
+              src={currentPhoto?.image}
+              alt={currentPhoto?.title}
+              className="max-h-[72vh] max-w-full rounded-xl border border-white/20 object-contain shadow-2xl"
             />
             <div className="mt-4 text-center">
-              <h4 className="text-xl font-bold text-white">{currentPhoto?.title}</h4>
-              <p className="text-sm text-cyan-300 mt-1">{currentPhoto?.caption || "BoomingFX Trading Mentorship Program"}</p>
+              <h4 className="font-serif text-xl font-bold text-white">{currentPhoto?.title}</h4>
+              <p className="mt-1 text-sm text-blue-100">{currentPhoto?.caption || "BoomingFX Trading Mentorship Program"}</p>
             </div>
           </div>
         </div>

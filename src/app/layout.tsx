@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
-import { Lato } from "next/font/google";
+import { Lato, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { ContentProvider } from "@/context/ContentContext";
 import ClientLayout from "@/components/ClientLayout";
 
 const lato = Lato({ 
   subsets: ["latin"],
-  weight: ["300", "400", "700", "900"]
+  weight: ["300", "400", "700", "900"],
+  display: "swap"
+});
+
+const serif = Source_Serif_4({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-serif",
+  display: "swap"
 });
 
 export const metadata: Metadata = {
@@ -16,17 +24,17 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://boomingfx.org",
     siteName: "BoomingFX",
-    title: "Boomingfx - Market Trading Analytics",
+    title: "BoomingFX - Market Trading Analytics",
     description: "BoomingFX is Edmonton's trading education community. Learn forex, commodities and crypto with live mentorship.",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "BoomingFX Edmonton" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Boomingfx - Market Trading Analytics",
+    title: "BoomingFX - Market Trading Analytics",
     images: ["/og-image.jpg"],
   },
-  title: "Boomingfx - Market Trading Analytics",
-  description: "BoomingFx brings 7+ years of trading industry expertise to the table, providing you with proven strategies and insights to accelerate your success and minimize losses.",
+  title: "BoomingFX - Market Trading Analytics",
+  description: "BoomingFX has been educating traders since 2020, providing you with proven strategies and insights to accelerate your success and minimize losses.",
   icons: {
     icon: [
       { url: "/favicon.ico" },
@@ -70,7 +78,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${lato.className} bg-gray-50 text-black antialiased`}>
+      <body className={`${lato.className} ${serif.variable} bg-gray-50 text-black antialiased`}>
         <ContentProvider>
           <ClientLayout>
             {children}

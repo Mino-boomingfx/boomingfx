@@ -25,6 +25,7 @@ function TradingViewTicker() {
       <tv-ticker-tape 
         symbols="FOREXCOM:SPXUSD,FOREXCOM:NSXUSD,FOREXCOM:DJI,FX:EURUSD,BITSTAMP:BTCUSD,BITSTAMP:ETHUSD,CMCMARKETS:GOLD,OANDA:GBPUSD,FX:USDJPY,OANDA:AUDUSD,OANDA:GBPJPY,OANDA:USDCAD" 
         item-size="compact"
+        theme="light"
       ></tv-ticker-tape>
     `;
 
@@ -36,7 +37,7 @@ function TradingViewTicker() {
   }, []);
 
   return (
-    <div className="w-full bg-[#001428] border-y border-white/10 overflow-hidden min-h-[48px] flex items-center">
+    <div className="w-full bg-white border-y border-brand-line overflow-hidden min-h-[78px] flex items-center" aria-label="Live market prices">
       <div className="w-full" ref={containerRef}></div>
     </div>
   );

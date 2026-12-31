@@ -11,6 +11,12 @@ const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '';
 const GITHUB_REPO = process.env.GITHUB_REPO || 'Mino-boomingfx/boomingfx';
 const FILE_PATH = 'src/data/siteContent.json';
 
+// Preview deployments (for example a redesign branch awaiting review) read the content file from
+// their own branch, and never write to the live repository. Production behaviour is unchanged.
+const IS_PREVIEW = process.env.VERCEL_ENV === 'preview';
+const PREVIEW_REF = process.env.VERCEL_GIT_COMMIT_REF || '';
+const CONTENT_REF_QUERY = IS_PREVIEW && PREVIEW_REF ? `?ref=${encodeURIComponent(PREVIEW_REF)}` : '';
+
 // In-memory cache for ultra-fast instant reads across all visitors
 let inMemoryCache: any = null;
 let lastFetchTime = 0;
@@ -27,7 +33,7 @@ function ghHeaders(extra: Record<string, string> = {}) {
 
 async function fetchFromGitHub() {
   try {
-    const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${FILE_PATH}`, {
+    const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${FILE_PATH}${CONTENT_REF_QUERY}`, {
       headers: ghHeaders(),
       cache: 'no-store'
     });
@@ -87,6 +93,12 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    if (IS_PREVIEW) {
+      return NextResponse.json(
+        { success: false, error: 'Saving is disabled on preview deployments. Use the live site admin.' },
+        { status: 403 }
+      );
+    }
     if (!isAdminRequest(request)) {
       return NextResponse.json({ success: false, error: 'Not authorized' }, { status: 401, headers: { 'Cache-Control': 'no-store' } });
     }

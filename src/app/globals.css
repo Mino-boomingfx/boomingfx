@@ -3,27 +3,20 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --brand: #004185;
+  --brand-deep: #002a5c;
+  --brand-tint: #f2f6fb;
+  --brand-line: #dbe4ef;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  color: #0f172a;
+  background: #ffffff;
 }
 
 @layer utilities {
@@ -31,5 +24,55 @@ body {
     text-wrap: balance;
   }
 }
+
 .hide-scrollbar::-webkit-scrollbar { display: none; }
 .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Subtle blueprint grid used behind page headers */
+.bg-blueprint {
+  background-image:
+    linear-gradient(rgba(0, 65, 133, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 65, 133, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Gentle scroll reveal. Pure CSS: browsers without support simply show the content. */
+@keyframes reveal-rise {
+  from { transform: translateY(20px); }
+  to { transform: translateY(0); }
+}
+
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal-rise linear forwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { animation: none !important; }
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+:focus-visible {
+  outline: 2px solid #004185;
+  outline-offset: 2px;
+}
+
+/* Slideshow helpers */
+@keyframes slide-fade-in {
+  from { opacity: 0; transform: scale(1.02); }
+  to { opacity: 1; transform: scale(1); }
+}
+.slide-fade { animation: slide-fade-in 600ms ease-out both; }
+
+@keyframes slide-progress-fill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+.slide-progress { animation-name: slide-progress-fill; animation-timing-function: linear; animation-fill-mode: forwards; }
+
+/* Lining numerals in serif headings so figures such as 1on1 and prices read clearly */
+.font-serif { font-variant-numeric: lining-nums; }
