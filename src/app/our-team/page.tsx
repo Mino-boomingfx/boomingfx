@@ -19,11 +19,11 @@ export default function OurTeam() {
 
       <section className="py-16 md:py-24">
         <Container>
-          <ul className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+          <ul className="flex flex-wrap justify-center gap-4 sm:gap-6">
             {team.map((member, index) => (
               <li
                 key={member.name}
-                className="reveal group overflow-hidden rounded-2xl border border-brand-line bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_16px_40px_-16px_rgba(0,65,133,0.3)]"
+                className="reveal group w-[calc(50%-0.5rem)] overflow-hidden rounded-2xl sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)] border border-brand-line bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_16px_40px_-16px_rgba(0,65,133,0.3)]"
               >
                 <div className="relative aspect-[4/5] overflow-hidden bg-brand-tint">
                   <Image

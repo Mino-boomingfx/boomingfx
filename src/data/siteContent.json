@@ -252,11 +252,6 @@
         "image": "/Rika Tjituri.jpeg"
       },
       {
-        "name": "Joe Mpunga",
-        "role": "Co-Director & Instructor",
-        "image": "/Joe Mpunga.jpg"
-      },
-      {
         "name": "Hans Adolphe",
         "role": "Fundamental Analysis Expert",
         "image": "/Hans Adolphe.jpeg"
@@ -272,6 +267,12 @@
         "roleFr": "Instructeur des bases du trading",
         "image": "/team/marc-ramos.jpg",
         "alt": "Marc Ramos, Instructor at BoomingFX"
+      },
+      {
+        "name": "Clinton Jonah",
+        "role": "Social Media Manager",
+        "image": "/team/clinton-jonah.jpg",
+        "alt": "Clinton Jonah, Social Media Manager at BoomingFX"
       }
     ],
     "cta": {
@@ -716,21 +717,6 @@
         "content": "BoomingFX has changed the game for me. They have helped me tremendously in my trading. Where I was lost, they have guided me in the right direction. If you are new to the game and have trouble learning the skillset, you have to have mentors. Luckily BoomingFX has experienced mentors that drop gems on the daily. From Technical Analysis, Risk Management, Psychology, and etc. If you want to become a full time consistent and profitable trader, BoomingFX will definitely shorten the learning curve and will guide you there as they have with me!",
         "profileUrl": "https://www.google.com/maps/contrib/107120445746448851169/reviews?hl=en-GB",
         "helpfulCount": 20,
-        "verified": true
-      },
-      {
-        "id": 17,
-        "name": "Joe Mpunga",
-        "role": "Student to Instructor • 5 reviews",
-        "initials": "JM",
-        "color": "from-emerald-600 to-cyan-500",
-        "rating": 5,
-        "time": "11 months ago",
-        "category": "Funded Trader",
-        "title": "Started as a student in 2022, now proud to be an instructor",
-        "content": "I started with BoomingFX as a student in 2022 and now I’m proud to say I’m an instructor. The community here is supportive, the mentorship is real, and there’s plenty of room for growth if you’re serious about trading. BoomingFX gave me the tools and confidence to level up, and I’ve seen the same happen for others in the program.",
-        "profileUrl": "https://www.google.com/maps/contrib/112526905526462878807/reviews?hl=en-GB",
-        "helpfulCount": 23,
         "verified": true
       },
       {
