@@ -1,19 +1,7 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
-import defaultData from '@/data/siteContent.json';
 
 export const dynamic = 'force-dynamic';
-
-function getSmtpConfig() {
-  try {
-    if (defaultData && (defaultData as any).smtpSettings) {
-      return (defaultData as any).smtpSettings;
-    }
-  } catch (err) {
-    console.error('Error reading smtpSettings:', err);
-  }
-  return null;
-}
 
 function generateEmailTemplate(fullName: string, email: string, message: string, dateStr: string) {
   return `
@@ -140,11 +128,10 @@ export async function POST(req: Request) {
     const emailHtml = generateEmailTemplate(fullName, email, message, dateStr);
 
 
-    // 1. Direct Official SMTP via Nodemailer (Dynamic from Admin Panel or Env)
-    const savedSmtp = getSmtpConfig();
-    const smtpHost = process.env.SMTP_HOST || savedSmtp?.host || 'smtp.hostinger.com';
-    const smtpPort = Number(process.env.SMTP_PORT || savedSmtp?.port || 465);
-    const smtpUser = process.env.SMTP_USER || savedSmtp?.user || primaryEmail;
+    // 1. Direct SMTP via Nodemailer. Settings come only from server side environment variables.
+    const smtpHost = process.env.SMTP_HOST || 'smtp.hostinger.com';
+    const smtpPort = Number(process.env.SMTP_PORT || 465);
+    const smtpUser = process.env.SMTP_USER || primaryEmail;
     const smtpPassword = process.env.SMTP_PASSWORD || '';
     const smtpSecure = smtpPort === 465;
 

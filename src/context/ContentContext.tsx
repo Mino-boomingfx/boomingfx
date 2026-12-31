@@ -51,6 +51,8 @@ function migrateContent(raw: any): SiteContentType {
 
   // Deep merge default content with existing saved content
   let merged = deepMerge(defaultContent, raw);
+  // Credentials must never live in public content, including copies cached in a visitor's browser.
+  delete (merged as any).smtpSettings;
 
   // If old schema only had root `hero` and no `home.hero`, migrate it
   if (!merged.home || !merged.home.hero) {

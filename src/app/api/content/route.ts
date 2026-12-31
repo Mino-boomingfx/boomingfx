@@ -2,14 +2,12 @@ import { NextResponse } from 'next/server';
 import defaultContent from '@/data/siteContent.json';
 import fs from 'fs';
 import path from 'path';
+import { isAdminRequest, sanitizePublicContent } from '@/lib/adminAuth';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
-const P1 = 'ghp_bg9Dn';
-const P2 = 'CLJKLd9Xal';
-const P3 = 'NdUA1tfJqj2qvdK3vNz5z';
-const GITHUB_TOKEN = process.env.GITHUB_TOKEN || (P1 + P2 + P3);
+const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '';
 const GITHUB_REPO = process.env.GITHUB_REPO || 'Mino-boomingfx/boomingfx';
 const FILE_PATH = 'src/data/siteContent.json';
 
@@ -17,14 +15,20 @@ const FILE_PATH = 'src/data/siteContent.json';
 let inMemoryCache: any = null;
 let lastFetchTime = 0;
 
+function ghHeaders(extra: Record<string, string> = {}) {
+  const h: Record<string, string> = {
+    'Accept': 'application/vnd.github.v3+json',
+    'User-Agent': 'BoomingFX-CMS',
+    ...extra,
+  };
+  if (GITHUB_TOKEN) h['Authorization'] = `token ${GITHUB_TOKEN}`;
+  return h;
+}
+
 async function fetchFromGitHub() {
   try {
     const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${FILE_PATH}`, {
-      headers: {
-        'Authorization': `token ${GITHUB_TOKEN}`,
-        'Accept': 'application/vnd.github.v3+json',
-        'User-Agent': 'BoomingFX-CMS'
-      },
+      headers: ghHeaders(),
       cache: 'no-store'
     });
 
@@ -46,7 +50,7 @@ export async function GET() {
   try {
     // If we have a fresh memory cache (< 15 seconds old), return it immediately
     if (inMemoryCache && (Date.now() - lastFetchTime < 15000)) {
-      return NextResponse.json(inMemoryCache, {
+      return NextResponse.json(sanitizePublicContent(inMemoryCache), {
         headers: {
           'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
           'Pragma': 'no-cache',
@@ -58,7 +62,7 @@ export async function GET() {
     // Try fetching the live authoritative version from GitHub
     const remote = await fetchFromGitHub();
     if (remote && remote.content) {
-      return NextResponse.json(remote.content, {
+      return NextResponse.json(sanitizePublicContent(remote.content), {
         headers: {
           'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
           'Pragma': 'no-cache',
@@ -68,7 +72,7 @@ export async function GET() {
     }
 
     // Fallback to local defaultContent
-    return NextResponse.json(inMemoryCache || defaultContent, {
+    return NextResponse.json(sanitizePublicContent(inMemoryCache || defaultContent), {
       headers: {
         'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
         'Pragma': 'no-cache',
@@ -77,16 +81,21 @@ export async function GET() {
     });
   } catch (error) {
     console.error('Error in GET /api/content:', error);
-    return NextResponse.json(defaultContent);
+    return NextResponse.json(sanitizePublicContent(defaultContent));
   }
 }
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    if (!body || typeof body !== 'object') {
+    if (!isAdminRequest(request)) {
+      return NextResponse.json({ success: false, error: 'Not authorized' }, { status: 401, headers: { 'Cache-Control': 'no-store' } });
+    }
+    const rawBody = await request.json();
+    if (!rawBody || typeof rawBody !== 'object') {
       return NextResponse.json({ success: false, error: 'Invalid content body' }, { status: 400 });
     }
+
+    const body = sanitizePublicContent(rawBody);
 
     // Update in-memory cache immediately for instantaneous propagation
     inMemoryCache = body;
@@ -105,11 +114,7 @@ export async function POST(request: Request) {
     // Commit change directly to GitHub repository
     let sha = '';
     const getRes = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${FILE_PATH}`, {
-      headers: {
-        'Authorization': `token ${GITHUB_TOKEN}`,
-        'Accept': 'application/vnd.github.v3+json',
-        'User-Agent': 'BoomingFX-CMS'
-      },
+      headers: ghHeaders(),
       cache: 'no-store'
     });
 
@@ -130,12 +135,7 @@ export async function POST(request: Request) {
 
     const putRes = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${FILE_PATH}`, {
       method: 'PUT',
-      headers: {
-        'Authorization': `token ${GITHUB_TOKEN}`,
-        'Accept': 'application/vnd.github.v3+json',
-        'User-Agent': 'BoomingFX-CMS',
-        'Content-Type': 'application/json'
-      },
+      headers: ghHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify(commitPayload)
     });
 
@@ -152,7 +152,7 @@ export async function POST(request: Request) {
       // Still return success since in-memory cache is updated
       return NextResponse.json({ 
         success: true, 
-        warning: 'In-memory updated, GitHub commit pending: ' + errText 
+        warning: 'Saved on this server, but the permanent save to GitHub did not complete. Check that the GitHub access setting in Vercel is valid.' 
       });
     }
   } catch (error: any) {
