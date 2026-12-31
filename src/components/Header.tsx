@@ -1,115 +1,120 @@
 "use client";
-import React, { useState } from 'react';
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
 
-const navLinks = [
+export const navLinks = [
   { name: "Home", href: "/" },
   { name: "About Me", href: "/about-me" },
-  { name: "Why Boomingfx", href: "/why-boomingfx" },
+  { name: "Why BoomingFX", href: "/why-boomingfx" },
   { name: "Packages", href: "/packages" },
   { name: "Our Team", href: "/our-team" },
   { name: "Media", href: "/media" },
-  { name: "Testimonial", href: "/testimonial" },
+  { name: "Testimonials", href: "/testimonial" },
   { name: "FAQ", href: "/faq" },
   { name: "Contact Us", href: "/contact-us" },
 ];
 
 export default function Header() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+
+  // Close the mobile menu when the page changes and lock page scroll while it is open.
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname?.startsWith(href));
 
   return (
     <>
-      {/* Floating Pill Navbar (Island Design) */}
-      <div className="fixed top-6 left-0 right-0 z-50 flex justify-center px-4 md:px-8 pointer-events-none">
-        <header className="pointer-events-auto bg-black/40 backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.3)] rounded-full w-full max-w-7xl transition-all duration-300">
-          <div className="px-6 py-3 flex justify-between items-center">
-            
-            {/* Logo */}
-            <div className="flex-shrink-0 flex items-center transform hover:scale-105 transition-transform duration-300">
-              <a href="/" className="bg-white p-1.5 md:p-2 rounded-xl shadow-lg shadow-white/5 flex items-center justify-center">
-                <img 
-                  src="/boomingfx_logo.png" 
-                  alt="Boomingfx" 
-                  className="h-8 md:h-10 w-auto"
-                />
-              </a>
-            </div>
-            
-            {/* Desktop Navigation */}
-            <nav className="hidden xl:flex space-x-8 items-center font-medium text-[14px] text-white/70">
-              {navLinks.map((link) => (
-                <a 
-                  key={link.name} 
-                  href={link.href} 
-                  className="hover:text-white transition-colors py-2"
-                >
-                  {link.name}
-                </a>
-              ))}
-              
-              {/* Premium Header Button */}
-              <div className="relative group ml-6">
-                <div className="absolute -inset-1 bg-[#004185] rounded-full blur-md opacity-70 group-hover:opacity-100 group-hover:blur-lg transition-all duration-500"></div>
-                <a 
-                  href="/packages" 
-                  className="relative inline-flex items-center justify-center px-8 py-3 bg-[#004185] text-white font-bold rounded-full transition-all duration-300 border border-white/20 group-hover:border-white/50"
-                >
-                  Join Mentorship
-                </a>
-              </div>
-            </nav>
+    <header className="sticky top-0 z-50 border-b border-brand-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+      <div className="mx-auto flex h-[72px] w-full max-w-7xl items-center justify-between px-5 sm:px-8">
+        <Link href="/" className="flex items-center" aria-label="BoomingFX home">
+          <Image
+            src="/boomingfx_logo.png"
+            alt="BoomingFX logo"
+            width={550}
+            height={550}
+            priority
+            className="h-12 w-12 object-contain"
+          />
+          <span className="ml-3 hidden font-serif text-xl font-bold tracking-tight text-brand-deep sm:inline">
+            BoomingFX
+          </span>
+        </Link>
 
-            {/* Mobile menu button */}
-            <div className="xl:hidden flex items-center">
-              <button 
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="text-white hover:text-blue-400 p-2 transition-colors focus:outline-none"
-              >
-                {isMobileMenuOpen ? (
-                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" /></svg>
-                ) : (
-                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
-                )}
-              </button>
-            </div>
-          </div>
-        </header>
+        <nav className="hidden items-center gap-1 xl:flex" aria-label="Main navigation">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={isActive(link.href) ? "page" : undefined}
+              className={`relative rounded-md px-3 py-2 text-[14px] font-semibold transition-colors ${
+                isActive(link.href) ? "text-brand" : "text-slate-600 hover:text-brand"
+              }`}
+            >
+              {link.name}
+              {isActive(link.href) && (
+                <span className="absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-brand" aria-hidden="true" />
+              )}
+            </Link>
+          ))}
+          <Link
+            href="/packages"
+            className="ml-4 rounded-lg bg-brand px-5 py-2.5 text-[14px] font-bold text-white shadow-sm transition-all hover:bg-brand-deep hover:shadow-md"
+          >
+            Join Mentorship
+          </Link>
+        </nav>
+
+        <button
+          type="button"
+          onClick={() => setIsOpen((v) => !v)}
+          className="-mr-2 rounded-md p-2 text-brand-deep transition-colors hover:bg-brand-tint xl:hidden"
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
+        >
+          {isOpen ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
+        </button>
       </div>
 
-      {/* Mobile Menu Full Screen Overlay */}
-      {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-black/95 backdrop-blur-xl xl:hidden flex flex-col justify-center items-center overflow-y-auto">
-          {/* Close button at the top */}
-          <button 
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="absolute top-8 right-8 text-white hover:text-blue-400 p-2 transition-colors focus:outline-none"
-          >
-            <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" /></svg>
-          </button>
-          
-          <nav className="flex flex-col space-y-6 items-center text-xl font-bold text-white">
-            <a href="/" onClick={() => setIsMobileMenuOpen(false)} className="mb-8">
-              <div className="bg-white p-2 rounded-xl shadow-lg flex items-center justify-center">
-                <img src="/boomingfx_logo.png" alt="Boomingfx" className="h-12 w-auto" />
-              </div>
-            </a>
-            
+    </header>
+
+      {isOpen && (
+        <div
+          id="mobile-menu"
+          className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto border-t border-brand-line bg-white xl:hidden"
+        >
+          <nav className="mx-auto flex max-w-xl flex-col px-5 py-6" aria-label="Mobile navigation">
             {navLinks.map((link) => (
-              <a 
-                key={link.name} 
-                href={link.href} 
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="hover:text-[#004185] transition-colors"
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={isActive(link.href) ? "page" : undefined}
+                className={`border-b border-brand-line py-4 text-lg font-semibold transition-colors ${
+                  isActive(link.href) ? "text-brand" : "text-slate-800 hover:text-brand"
+                }`}
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
-            <a 
-              href="/packages" 
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="mt-8 px-10 py-4 bg-[#004185] text-white rounded-full border border-white/20 shadow-[0_0_20px_rgba(0,65,133,0.5)] font-bold"
+            <Link
+              href="/packages"
+              className="mt-8 rounded-lg bg-brand px-6 py-4 text-center text-base font-bold text-white shadow-sm hover:bg-brand-deep"
             >
               Join Mentorship
-            </a>
+            </Link>
           </nav>
         </div>
       )}

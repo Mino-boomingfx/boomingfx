@@ -18,10 +18,18 @@ const config: Config = {
           body: "#334155",
           light: "#f9fafb",
           border: "#e2e8f0"
+        },
+        brand: {
+          DEFAULT: "#004185",
+          deep: "#002a5c",
+          ink: "#0b1b33",
+          tint: "#f2f6fb",
+          line: "#dbe4ef"
         }
       },
       fontFamily: {
         sans: ['"Lato"', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
       },
     },
   },

@@ -3,7 +3,7 @@
     "siteName": "BoomingFX",
     "supportEmail": "support@boomingfx.org",
     "officeAddress": "10665 Jasper Ave, 14th floor, First Edmonton Place",
-    "businessHours": "8 AM - 8 PM (Mon-Fri)",
+    "businessHours": "8 AM to 8 PM (Mon to Fri)",
     "facebookUrl": "https://web.facebook.com/Boomingfx",
     "instagramUrl": "https://instagram.com/boomingfx",
     "youtubeUrl": "https://youtube.com/@boomingfx",
@@ -81,15 +81,15 @@
     "cards": [
       {
         "title": "Humble Beginnings",
-        "text": "My journey started like many others. I got my first job at 16 years old, working at Ricky's All Day Grill. It taught me the value of hard work early on — a lesson that carried me through my education at NAIT, where I completed the Chemical Technology program. By 22, I landed my first career position as a lab analyst, and by 24, I had advanced to a lab chemist role at Intertek."
+        "text": "My journey started like many others. I got my first job at 16 years old, working at Ricky's All Day Grill. It taught me the value of hard work early on, a lesson that carried me through my education at NAIT, where I completed the Chemical Technology program. By 22, I landed my first career position as a lab analyst, and by 24, I had advanced to a lab chemist role at Intertek."
       },
       {
         "title": "The Spark",
-        "text": "On paper, my career was progressing. But I felt a growing desire to build something of my own. While working full time, I began investing in the stock market, starting with ETFs. As I learned more, I discovered trading — and everything changed."
+        "text": "On paper, my career was progressing. But I felt a growing desire to build something of my own. While working full time, I began investing in the stock market, starting with ETFs. As I learned more, I discovered trading, and everything changed."
       },
       {
         "title": "The Grind (2020)",
-        "text": "I quickly realized this wasn't just a side hustle; it was one of the most challenging paths I could've taken, with an average success rate of only 5%. But I was all in. My daily routine for over two years consisted of working 8:00 AM – 4:30 PM, dinner and rest, and studying charts & markets from 7:00 PM – 1:00 AM every single night."
+        "text": "I quickly realized this wasn't just a side hustle; it was one of the most challenging paths I could've taken, with an average success rate of only 5%. But I was all in. My daily routine for over two years consisted of working 8:00 AM to 4:30 PM, dinner and rest, and studying charts & markets from 7:00 PM to 1:00 AM every single night."
       },
       {
         "title": "The Breakthrough",
@@ -101,7 +101,7 @@
       }
     ],
     "realityTitle": "The Reality",
-    "realityText": "I don't sell dreams — I teach reality. Trading is not for everyone. If you're looking for a shortcut or a get-rich-quick fix, this isn't it. We are fully transparent, sharing both wins and losses.",
+    "realityText": "I don't sell dreams. I teach reality. Trading is not for everyone. If you're looking for a shortcut or a get-rich-quick fix, this isn't it. We are fully transparent, sharing both wins and losses.",
     "quote": "\"All we ask in return is that you take it seriously. Let's get to work.\"",
     "cta": {
       "title": "Trade Smarter. Grow Faster.",
@@ -123,7 +123,7 @@
       },
       {
         "title": "Full Transparency",
-        "description": "In a financial world that can feel opaque, we stand as a beacon of clarity. No hidden complexities, no unforeseen charges — just an honest approach that empowers you to trade with confidence."
+        "description": "In a financial world that can feel opaque, we stand as a beacon of clarity. No hidden complexities, no unforeseen charges, just an honest approach that empowers you to trade with confidence."
       },
       {
         "title": "Institutional Trading Standards",
@@ -153,7 +153,7 @@
     "badge": "Real Mentorship • Not Just Another Course",
     "overviewTitle": "The BoomingFX Mentorship Framework",
     "overviewSubtitle": "What You're Stepping Into",
-    "overviewText": "BoomingFX operates out of a professional trading office in downtown Edmonton — structured, disciplined, and built to mirror the environment of an actual trading firm. This isn't a course you watch alone and forget. From day one, you are placed inside a framework designed to develop serious traders.",
+    "overviewText": "BoomingFX operates out of a professional trading office in downtown Edmonton: structured, disciplined, and built to mirror the environment of an actual trading firm. This isn't a course you watch alone and forget. From day one, you are placed inside a framework designed to develop serious traders.",
     "pillars": [
       {
         "title": "Trading Firm Environment",
@@ -179,8 +179,8 @@
         "period": "/ month",
         "billing": "Billed monthly • Cancel anytime",
         "features": [
-          "Weekly live Zoom mentorship calls (Sunday–Thursday, 8 PM MST)",
-          "\"Road to Financial Freedom\" self-paced training (15 hrs, beginner to advanced)",
+          "Weekly live Zoom mentorship calls (Sunday to Thursday, 8 PM MST)",
+          "\"Road to Financial Freedom\" self-paced training (15 hours, beginner to advanced)",
           "Daily market analysis & weekly summaries",
           "Trade copy signals via Telegram",
           "1-on-1 coaching sessions",
@@ -201,7 +201,7 @@
           "Reduced effective rate vs. month-to-month",
           "Priority Telegram signal chat access",
           "Onboarding setup guide included",
-          "uninterrupted 6 months access"
+          "Uninterrupted 6-month access"
         ],
         "stripeUrl": "https://buy.stripe.com/fZu6oH1vrfkm5nB2ZQ6Zy0c"
       },
@@ -232,8 +232,8 @@
     }
   },
   "ourTeam": {
-    "badge": "BoomingFx Experts",
-    "title": "Meet The Team",
+    "badge": "BoomingFX Experts",
+    "title": "Meet the Team",
     "subtitle": "Our team consists of full-time funded traders and analysts dedicated to guiding you through technical precision and strict risk control.",
     "members": [
       {
@@ -265,6 +265,13 @@
         "name": "Ronald Reece",
         "role": "Risk Management Expert",
         "image": "/Ronald Reece.jpeg"
+      },
+      {
+        "name": "Marc Ramos",
+        "role": "Foundations Instructor",
+        "roleFr": "Instructeur des bases du trading",
+        "image": "/team/marc-ramos.jpg",
+        "alt": "Marc Ramos, Instructor at BoomingFX"
       }
     ],
     "cta": {
@@ -361,14 +368,14 @@
       {
         "id": 12,
         "image": "/gallery/media_12.jpg",
-        "title": "Milestone ",
-        "caption": "Our founder ranks among the Top 10 traders globally on Eightcap.\n\n",
+        "title": "Milestone",
+        "caption": "Our founder ranks among the Top 10 traders globally on Eightcap.",
         "location": "Edmonton HQ"
       },
       {
         "id": 13,
         "image": "/gallery/media_13.jpg",
-        "title": "2025 BoomingFX Christmas party ",
+        "title": "2025 BoomingFX Christmas Party",
         "caption": "Celebrating a year of growth, discipline, and community.",
         "location": "Edmonton HQ"
       },
@@ -675,7 +682,7 @@
         "rating": 5,
         "time": "11 months ago",
         "category": "Live Mentorship",
-        "title": "The best in the game — genuinely focused on helping people",
+        "title": "The best in the game, genuinely focused on helping people",
         "content": "The best in the game. Booming Fx Mino has been a game-changer in my trading journey. Not only have they helped me personally, but they've supported hundreds of others with expert guidance and practical strategies. Their services are professional, reliable, and genuinely focused on helping people succeed. Highly recommended for anyone serious about trading!",
         "profileUrl": "https://www.google.com/maps/contrib/114761066782798013881/reviews?hl=en-GB",
         "helpfulCount": 19,
@@ -795,7 +802,7 @@
         "rating": 5,
         "time": "2 months ago",
         "category": "In-Person Office",
-        "title": "Best community in city — walks it, not just talk",
+        "title": "Best community in city: walks it, not just talk",
         "content": "Best community in city. Mino walks it not just talk like many in this industry. I would recommend for any level to get started",
         "profileUrl": "https://www.google.com/maps/contrib/105591488959416023708/reviews?hl=en-GB",
         "helpfulCount": 12,
@@ -995,37 +1002,37 @@
       {
         "id": 1,
         "question": "What is trading, and how does it work?",
-        "answer": "Trading is the act of buying and selling financial assets or instruments — such as currencies, stocks, commodities, or cryptocurrencies — with the goal of making a profit from price movements.\n\nHere’s how it works:\n• If you buy an asset at a certain price and the price goes up, you make money.\n• If you sell (also known as short-selling) at a certain price and the price goes down, you make money.\n\nAt BoomingFX, we teach you how to identify those opportunities, understand how the market moves, and use tools to make smarter decisions."
+        "answer": "Trading is the act of buying and selling financial assets or instruments, such as currencies, stocks, commodities, or cryptocurrencies, with the goal of making a profit from price movements.\n\nHere's how it works:\n• If you buy an asset at a certain price and the price goes up, you make money.\n• If you sell (also known as short-selling) at a certain price and the price goes down, you make money.\n\nAt BoomingFX, we teach you how to identify those opportunities, understand how the market moves, and use tools to make smarter decisions."
       },
       {
         "id": 2,
         "question": "How much money do I need to start trading?",
-        "answer": "You can start trading with as little as $50–$100, especially in markets like Forex. But to be honest, you won’t see much profit with that amount — it’s more for learning and getting comfortable.\n\nAt BoomingFX, we recommend starting with $500–$1,000 if your goal is to see a more decent return. This gives you more flexibility, better risk management, and a better chance to grow your account responsibly. Just make sure it's money you can afford to lose — never trade with funds meant for essentials like rent or bills."
+        "answer": "You can start trading with as little as $50 to $100, especially in markets like Forex. But to be honest, you won't see much profit with that amount. It's more for learning and getting comfortable.\n\nAt BoomingFX, we recommend starting with $500 to $1,000 if your goal is to see a decent return. This gives you more flexibility, better risk management, and a better chance to grow your account responsibly. Just make sure it's money you can afford to lose. Never trade with funds meant for essentials like rent or bills."
       },
       {
         "id": 3,
         "question": "Is trading risky? Can I lose money?",
-        "answer": "Yes — trading has risk, and you can lose the money you invest. Prices move fast, and markets aren’t always predictable. But that’s why we teach you how to manage risk properly — using things like stop-losses, smaller trade sizes, and a solid plan. With the right mindset and tools, you can protect yourself and trade smarter."
+        "answer": "Yes, trading has risk, and you can lose the money you invest. Prices move fast, and markets aren't always predictable. But that's why we teach you how to manage risk properly, using things like stop-losses, smaller trade sizes, and a solid plan. With the right mindset and tools, you can protect yourself and trade smarter."
       },
       {
         "id": 4,
-        "question": "What’s the best market to start with?",
-        "answer": "Most beginners start with Forex (currencies) or stock indices like the S&P 500. These markets are active, beginner-friendly, and have lots of learning material. But it really depends on what you’re interested in. You can even test different markets with our free demo account before using real money."
+        "question": "What's the best market to start with?",
+        "answer": "Most beginners start with Forex (currencies) or stock indices like the S&P 500. These markets are active, beginner-friendly, and have lots of learning material. But it really depends on what you're interested in. You can even test different markets with our free demo account before using real money."
       },
       {
         "id": 5,
-        "question": "What’s the difference between fundamental and technical analysis?",
-        "answer": "• Fundamental analysis: Looks at news and big-picture factors like the economy, interest rates, or company earnings.\n• Technical analysis: Focuses on charts, price action patterns, and liquidity to decide when to buy or sell.\n\nMost profitable traders use a mix of both to make high-conviction decisions — and at BoomingFX, we teach you how to combine them seamlessly."
+        "question": "What's the difference between fundamental and technical analysis?",
+        "answer": "• Fundamental analysis: Looks at news and big-picture factors like the economy, interest rates, or company earnings.\n• Technical analysis: Focuses on charts, price action patterns, and liquidity to decide when to buy or sell.\n\nMost profitable traders use a mix of both to make high-conviction decisions, and at BoomingFX, we teach you how to combine them seamlessly."
       },
       {
         "id": 6,
         "question": "What is a demo account, and why should I use one?",
-        "answer": "A demo account lets you practice trading with virtual money in live, real-time market conditions. It’s an essential way to:\n• Learn how to navigate the trading platform and execute orders\n• Test and refine strategies without financial risk\n• Build emotional discipline and confidence before committing real capital"
+        "answer": "A demo account lets you practice trading with virtual money in live, real-time market conditions. It's an essential way to:\n• Learn how to navigate the trading platform and execute orders\n• Test and refine strategies without financial risk\n• Build emotional discipline and confidence before committing real capital"
       },
       {
         "id": 7,
         "question": "How do I build a trading strategy?",
-        "answer": "A trading strategy is like your personal game plan — it helps you know what to trade, when to enter and exit, and exactly how much to risk.\n\nAt BoomingFX, you won’t have to figure this out alone. We’ll teach you our proven strategy — including how we analyze the markets, how we find high-probability setups, and exactly how much we risk on each trade.\n\nAs part of our strategy, for every $1 we risk, we aim to make back $3. This is called a 1:3 risk-to-reward ratio — and it helps ensure that even with a few losing trades, your winners keep you profitable. You’ll learn how to plan your trades with confidence, manage your risk like a pro, and follow a system built for long-term growth."
+        "answer": "A trading strategy is like your personal game plan. It helps you know what to trade, when to enter and exit, and exactly how much to risk.\n\nAt BoomingFX, you won't have to figure this out alone. We'll teach you our proven strategy, including how we analyze the markets, how we find high-probability setups, and exactly how much we risk on each trade.\n\nAs part of our strategy, for every $1 we risk, we aim to make back $3. This is called a 1:3 risk-to-reward ratio, and it helps ensure that even with a few losing trades, your winners keep you profitable. You'll learn how to plan your trades with confidence, manage your risk like a pro, and follow a system built for long-term growth."
       },
       {
         "id": 8,
@@ -1035,7 +1042,7 @@
       {
         "id": 9,
         "question": "How important is risk management?",
-        "answer": "Risk management is the single most critical skill you will learn as a trader. It’s not just about making money — it’s about protecting your existing capital so you can stay in the game and compound over time.\n\nEven the best traders don’t win every trade, which is why managing losses is just as important as capturing profits. At BoomingFX, we emphasize risk management from day one using:\n• Stop-loss orders: Automatically closes your trade if the market moves against you to prevent catastrophic drawdowns.\n• Take-profit orders: Locks in target profits when the price reaches your predetermined goal.\n• Position sizing: Risking only 1–2% of your account per trade so no single loss damages your account.\n• Diversification: Spreading risk across uncorrelated market instruments.\n• Emotional discipline: Sticking strictly to your trade plan without letting fear or greed dictate execution."
+        "answer": "Risk management is the single most critical skill you will learn as a trader. It's not just about making money. It's about protecting your existing capital so you can stay in the game and compound over time.\n\nEven the best traders don't win every trade, which is why managing losses is just as important as capturing profits. At BoomingFX, we emphasize risk management from day one using:\n• Stop-loss orders: Automatically close your trade if the market moves against you to prevent catastrophic drawdowns.\n• Take-profit orders: Lock in target profits when the price reaches your predetermined goal.\n• Position sizing: Risking only 1 to 2% of your account per trade so no single loss damages your account.\n• Diversification: Spreading risk across uncorrelated market instruments.\n• Emotional discipline: Sticking strictly to your trade plan without letting fear or greed dictate execution."
       },
       {
         "id": 10,
@@ -1045,7 +1052,7 @@
       {
         "id": 11,
         "question": "What are trading signals, and how do they work?",
-        "answer": "Trading signals are actionable trade ideas and real-time alerts indicating when to buy or sell a financial asset based on institutional market analysis.\n\nEach BoomingFX signal typically includes:\n• The asset to trade (e.g., EUR/USD, NAS100, Gold)\n• The direction (Buy or Sell)\n• A suggested entry price level\n• A clear Stop-Loss (to protect capital)\n• Take-Profit targets (to lock in gains)\n\nAt BoomingFX, our experienced instructors analyze the markets daily and send high-quality, easy-to-follow signals directly to our private community. These signals are built on our 1:3 risk-to-reward models. Crucially, we always provide the complete technical rationale behind each trade so you learn the WHY, not just the WHAT."
+        "answer": "Trading signals are actionable trade ideas and real-time alerts indicating when to buy or sell a financial asset based on institutional market analysis.\n\nEach BoomingFX signal typically includes:\n• The asset to trade (e.g., EUR/USD, NAS100, Gold)\n• The direction (Buy or Sell)\n• A suggested entry price level\n• A clear stop-loss (to protect capital)\n• Take-profit targets (to lock in gains)\n\nAt BoomingFX, our experienced instructors analyze the markets daily and send high-quality, easy-to-follow signals directly to our private community. These signals are built on our 1:3 risk-to-reward models. Crucially, we always provide the complete technical rationale behind each trade so you learn the WHY, not just the WHAT."
       }
     ],
     "cta": {

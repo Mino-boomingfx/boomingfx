@@ -1,5 +1,7 @@
 "use client";
 import React from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import Header from "@/components/Header";
 import { useSiteContent } from "@/context/ContentContext";
@@ -13,98 +15,83 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
     return <>{children}</>;
   }
 
+  const linkClass = "text-blue-100/80 transition-colors hover:text-white";
+
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex min-h-screen flex-col bg-white">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-brand focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
       <Header />
 
-      {/* Main Content */}
-      <main className="flex-grow">
+      <main id="main-content" className="flex-grow">
         {children}
       </main>
 
-      {/* Premium Dark Footer */}
-      <footer className="relative bg-black text-white pt-24 pb-12 overflow-hidden border-t-4 border-[#004185]">
-        {/* Subtle glowing background effects */}
-        <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
-          <div className="absolute -top-[300px] -right-[300px] w-[600px] h-[600px] bg-[#004185] rounded-full blur-[150px] opacity-20"></div>
-          <div className="absolute -bottom-[300px] -left-[300px] w-[600px] h-[600px] bg-[#004185] rounded-full blur-[150px] opacity-20"></div>
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
-            
-            {/* Brand Section */}
-            <div className="lg:col-span-4 flex flex-col items-start">
-              <div className="bg-white p-3 rounded-2xl inline-block mb-6 shadow-lg shadow-white/5 transform hover:scale-105 transition-transform">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img 
-                  src="/boomingfx_logo.png" 
-                  alt="Boomingfx" 
-                  className="h-14 w-auto"
-                />
+      <footer className="bg-brand-deep text-white">
+        <div className="mx-auto w-full max-w-7xl px-5 pb-8 pt-16 sm:px-8">
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-4">
+              <div className="inline-flex rounded-xl bg-white p-2.5">
+                <Image src="/boomingfx_logo.png" alt="BoomingFX logo" width={550} height={550} className="h-14 w-14 object-contain" />
               </div>
-              <p className="text-gray-400 text-sm leading-relaxed mb-6 pr-4">
-                BoomingFx brings 7+ years of elite trading expertise to the table. We provide you with proven strategies and actionable insights to accelerate your success and minimize losses in the global markets.
+              <p className="mt-6 max-w-sm text-sm leading-relaxed text-blue-100/80">
+                BoomingFX brings 7+ years of elite trading expertise to the table. We provide you with proven strategies and actionable insights to accelerate your success and minimize losses in the global markets.
               </p>
             </div>
 
-            {/* Quick Links */}
             <div className="lg:col-span-2">
-              <h4 className="text-white font-bold text-base tracking-wider uppercase mb-6 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#004185]"></span> Quick Links
-              </h4>
-              <ul className="space-y-3.5 text-sm">
-                <li><a href="/" className="text-gray-400 hover:text-white transition-colors">Home</a></li>
-                <li><a href="/about-me" className="text-gray-400 hover:text-white transition-colors">About Me</a></li>
-                <li><a href="/why-boomingfx" className="text-gray-400 hover:text-white transition-colors">Why Boomingfx</a></li>
-                <li><a href="/packages" className="text-gray-400 hover:text-white transition-colors">Packages</a></li>
-                <li><a href="/our-team" className="text-gray-400 hover:text-white transition-colors">Our Team</a></li>
+              <h4 className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-blue-200">Quick Links</h4>
+              <ul className="space-y-3 text-sm">
+                <li><Link href="/" className={linkClass}>Home</Link></li>
+                <li><Link href="/about-me" className={linkClass}>About Me</Link></li>
+                <li><Link href="/why-boomingfx" className={linkClass}>Why BoomingFX</Link></li>
+                <li><Link href="/packages" className={linkClass}>Packages</Link></li>
+                <li><Link href="/our-team" className={linkClass}>Our Team</Link></li>
               </ul>
             </div>
 
-            {/* More Links */}
             <div className="lg:col-span-2">
-              <h4 className="text-white font-bold text-base tracking-wider uppercase mb-6 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#004185]"></span> Explore
-              </h4>
-              <ul className="space-y-3.5 text-sm">
-                <li><a href="/media" className="text-gray-400 hover:text-white transition-colors">Media</a></li>
-                <li><a href="/testimonial" className="text-gray-400 hover:text-white transition-colors">Testimonial</a></li>
-                <li><a href="/faq" className="text-gray-400 hover:text-white transition-colors">FAQ</a></li>
-                <li><a href="/contact-us" className="text-gray-400 hover:text-white transition-colors">Contact Us</a></li>
-                <li><a href="/refund-policy" className="text-cyan-400 hover:text-cyan-300 font-semibold transition-colors">Refund Policy</a></li>
-                <li><a href="/disclaimer" className="text-cyan-400 hover:text-cyan-300 font-semibold transition-colors">Disclaimer</a></li>
+              <h4 className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-blue-200">Explore</h4>
+              <ul className="space-y-3 text-sm">
+                <li><Link href="/media" className={linkClass}>Media</Link></li>
+                <li><Link href="/testimonial" className={linkClass}>Testimonials</Link></li>
+                <li><Link href="/faq" className={linkClass}>FAQ</Link></li>
+                <li><Link href="/contact-us" className={linkClass}>Contact Us</Link></li>
+                <li><Link href="/refund-policy" className={linkClass}>Refund Policy</Link></li>
+                <li><Link href="/disclaimer" className={linkClass}>Disclaimer</Link></li>
               </ul>
             </div>
 
-            {/* Contact Info & Legal Links */}
-            <div className="lg:col-span-4 flex flex-col justify-between">
-              <div>
-                <h4 className="text-white font-bold text-base tracking-wider uppercase mb-6 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#004185]"></span> Contact Office
-                </h4>
-                <p className="text-gray-400 text-sm leading-relaxed mb-4">
-                  {content.general.officeAddress}<br/>
-                  Support: <a href={`mailto:${content.general.supportEmail}`} className="text-cyan-400 hover:underline">{content.general.supportEmail}</a>
-                </p>
-                <div className="mt-4 pt-4 border-t border-white/10 flex flex-wrap gap-4 text-xs">
-                  <a href="/refund-policy" className="text-gray-400 hover:text-white transition-colors">Refund &amp; Cancellation Policy</a>
-                  <span className="text-gray-600">•</span>
-                  <a href="/disclaimer" className="text-gray-400 hover:text-white transition-colors">Legal Disclaimer</a>
-                </div>
+            <div className="lg:col-span-4">
+              <h4 className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-blue-200">Contact Office</h4>
+              <p className="text-sm leading-relaxed text-blue-100/80">
+                {content.general.officeAddress}
+                <br />
+                Support:{" "}
+                <a href={`mailto:${content.general.supportEmail}`} className="font-semibold text-white underline-offset-4 hover:underline">
+                  {content.general.supportEmail}
+                </a>
+              </p>
+              <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/10 pt-5 text-xs">
+                <Link href="/refund-policy" className={linkClass}>Refund &amp; Cancellation Policy</Link>
+                <Link href="/disclaimer" className={linkClass}>Legal Disclaimer</Link>
               </div>
             </div>
-
           </div>
-          
-          {/* Copyright Bar */}
-          <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500 font-medium">
-            <p>&copy; {new Date().getFullYear()} BoomingFX. All Rights Reserved.</p>
-            <div className="bg-white/10 rounded-full px-4 py-2 flex items-center gap-2 border border-white/5 backdrop-blur-sm">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://flagcdn.com/w20/gb.png" alt="EN" className="w-4 h-3 rounded-sm opacity-80" />
-              <span className="text-white font-bold tracking-widest">ENGLISH</span>
-            </div>
+
+          <p className="mt-14 rounded-lg border border-white/10 bg-white/5 px-5 py-4 text-xs leading-relaxed text-blue-100/80">
+            <strong className="font-bold text-white">Risk notice:</strong> Trading involves risk, and you can lose money. BoomingFX provides education only. Nothing on this website is financial advice or a promise of results.
+          </p>
+
+          <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-blue-100/60 md:flex-row">
+            <p>
+              &copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> BoomingFX. All Rights Reserved.
+            </p>
+            <p>Edmonton, Alberta, Canada</p>
           </div>
         </div>
       </footer>
