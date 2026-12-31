@@ -39,7 +39,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                 <Image src="/boomingfx_logo.png" alt="BoomingFX logo" width={550} height={550} className="h-14 w-14 object-contain" />
               </div>
               <p className="mt-6 max-w-sm text-sm leading-relaxed text-blue-100/80">
-                BoomingFX brings 7+ years of elite trading expertise to the table. We provide you with proven strategies and actionable insights to accelerate your success and minimize losses in the global markets.
+                BoomingFX has been educating traders since 2020. We provide you with proven strategies and actionable insights to accelerate your success and minimize losses in the global markets.
               </p>
             </div>
 

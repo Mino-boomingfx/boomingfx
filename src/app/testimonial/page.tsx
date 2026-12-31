@@ -77,7 +77,7 @@ export default function Testimonial() {
                 <span className="font-serif text-6xl font-bold leading-none text-brand-deep">{tData?.ratingScore || "4.9"}</span>
                 <div>
                   <Stars className="h-5 w-5" />
-                  <p className="mt-1 text-xs text-slate-500">Based on {tData?.totalReviews || "35+"} verified reviews</p>
+                  <p className="mt-1 text-xs text-slate-500">Based on {tData?.totalReviews || "30+"} verified reviews</p>
                 </div>
               </div>
               <p className="mt-5 inline-flex items-center gap-1.5 rounded-md bg-brand-tint px-3 py-1.5 text-xs font-semibold text-brand">
@@ -202,7 +202,7 @@ export default function Testimonial() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 font-bold text-brand underline-offset-4 hover:underline"
             >
-              Read all {tData?.totalReviews || "35+"} verified Google reviews on our Google Business Profile
+              Read all {tData?.totalReviews || "30+"} verified Google reviews on our Google Business Profile
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
             </a>
           </p>

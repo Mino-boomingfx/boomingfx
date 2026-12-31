@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     images: ["/og-image.jpg"],
   },
   title: "BoomingFX - Market Trading Analytics",
-  description: "BoomingFX brings 7+ years of trading industry expertise to the table, providing you with proven strategies and insights to accelerate your success and minimize losses.",
+  description: "BoomingFX has been educating traders since 2020, providing you with proven strategies and insights to accelerate your success and minimize losses.",
   icons: {
     icon: [
       { url: "/favicon.ico" },
