@@ -37,7 +37,7 @@ export default function Media() {
           <SectionHeading
             eyebrow="Interactive Slideshow"
             title={mediaData?.slideshowHeading || "Downtown Edmonton Mentorship & Office Life"}
-            subtitle={mediaData?.slideshowSubtext || "Explore real moments from our physical trading office, live chart breakdown sessions, and community events."}
+            subtitle={mediaData?.slideshowSubtext || "Explore real moments from our physical trading room, live chart breakdown sessions, and community events."}
           />
           <MediaSlideshow photos={galleryPhotos} autoPlayInterval={4500} showThumbnails={true} />
         </Container>

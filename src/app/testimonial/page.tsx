@@ -215,9 +215,9 @@ export default function Testimonial() {
           <Container>
             <SectionHeading
               align="center"
-              eyebrow="Edmonton Trading Floor"
+              eyebrow="Edmonton Trading Room"
               title="Real People. Real Office. Real Mentorship."
-              subtitle="We operate out of First Edmonton Place in downtown Edmonton. Here is a glimpse into our trading desk and live mentee sessions."
+              subtitle="We operate out of First Edmonton Place in downtown Edmonton. Here is a glimpse into our trading room and live mentee sessions."
             />
             <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
               {proofPhotos.map((photo: any, idx: number) => (
